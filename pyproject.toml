@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nex-scalpel"
+version = "0.1.0"
+description = "Sub-Millisecond Pre-LLM Deterministic AST & FSM Surgery Engine for Autonomous AI Agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "The Trinity", email = "inquiries@houseoflawpc.com" }]
+keywords = ["ast", "self-healing", "agents", "fsm", "llm", "parser", "cegis", "openai"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = [
+    "pydantic>=2.10.0",
+    "nex-init>=0.1.0",
+]
+
+[project.optional-dependencies]
+fast = [
+    "rustworkx>=0.14.0",
+    "libcst>=1.1.0",
+]
+
+[project.scripts]
+nex-scalpel = "nex_scalpel:main"
+
+[project.urls]
+Homepage = "https://github.com/mplepage1/nex-scalpel"
+Repository = "https://github.com/mplepage1/nex-scalpel"
+Documentation = "https://github.com/mplepage1/nex-scalpel#readme"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nex_scalpel_components*"]
+py-modules = ["nex_scalpel"]
