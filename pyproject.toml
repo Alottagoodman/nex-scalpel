@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nex-scalpel"
-version = "0.1.0"
+version = "0.1.2"
 description = "Sub-Millisecond Pre-LLM Deterministic AST & FSM Surgery Engine for Autonomous AI Agents."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -37,11 +37,13 @@ fast = [
 nex-scalpel = "nex_scalpel:main"
 
 [project.urls]
-Homepage = "https://github.com/mplepage1/nex-scalpel"
-Repository = "https://github.com/mplepage1/nex-scalpel"
-Documentation = "https://github.com/mplepage1/nex-scalpel#readme"
+Homepage = "https://github.com/Alottagoodman/nex-scalpel"
+Repository = "https://github.com/Alottagoodman/nex-scalpel"
+Documentation = "https://github.com/Alottagoodman/nex-scalpel#readme"
+
+[tool.setuptools]
+py-modules = ["nex_scalpel"]
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["nex_scalpel_components*"]
-py-modules = ["nex_scalpel"]
