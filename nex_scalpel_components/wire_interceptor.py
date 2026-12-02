@@ -39,7 +39,7 @@ def inline_json_schema_refs(schema: Any, root_defs: Optional[Dict[str, Any]] = N
 
 
 def sanitize_json_schema_for_openai(schema: Any) -> Dict[str, Any]:
-    """Enforces 100% compliance with OpenAI Strict Mode ($defs inlined, const stripped)."""
+    """Enforces 100% compliance with OpenAI Strict Mode ($defs inlined, const stripped, anyOf preserved)."""
     inlined = inline_json_schema_refs(schema)
     if not isinstance(inlined, dict):
         return {"type": "string"}
@@ -48,6 +48,13 @@ def sanitize_json_schema_for_openai(schema: Any) -> Dict[str, Any]:
         if not isinstance(node, dict):
             return {"type": "string"}
         s = dict(node)
+        if "oneOf" in s:
+            s["anyOf"] = s.pop("oneOf")
+        if "anyOf" in s and isinstance(s["anyOf"], list):
+            s["anyOf"] = [_sanitize_node(branch) for branch in s["anyOf"]]
+            s.pop("example", None)
+            return s
+
         prop_type = s.get("type")
         if prop_type == "array":
             items = s.get("items")

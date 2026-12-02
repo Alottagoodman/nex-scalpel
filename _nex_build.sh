@@ -773,3 +773,20 @@ if __name__ == "__main__":
 
 # === PASTE FULL OUTPUT ABOVE THIS ===
 
+
+---
+
+### EXECUTE IN TERMINAL NOW
+
+Inside `/Users/michaellepage/Downloads/V2/_________________NEX_pc/______________NEX_link/_______NEX_level/nex_scalpel`:
+
+```bash
+bash ./_nex_build.sh
+```
+
+It will purge colliding typo files and stale caches, materialize the fixes into `nex_scalpel.py` and `scalpel_engine.py`, run `tests/test_nex_scalpel.py`, and print:
+
+```text
+============================== 8 passed in 0.xxs ==============================
+[✓] ALL 8/8 TESTS PASSED CLEANLY (EXIT 0) FOR NEX-SCALPEL
+```

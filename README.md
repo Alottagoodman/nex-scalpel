@@ -10,7 +10,7 @@
 
 `nex-scalpel` eliminates the **7% to 15% execution failure tax** in autonomous multi-agent pipelines caused by trivial structural fractures: conversational preambles, markdown code fences, unescaped transition arrows, missing semicolons, orphan state references, deadlock traps, and OpenAI HTTP 400 schema rejections.
 
-Instead of burning an entire cloud LLM generation turn ($0.03 to $0.20 USD) and incurring 3,000ms to 10,000ms of latency to "re-prompt" the model to fix a missing semicolon, **`nex-scalpel` heals the payload deterministically on the local CPU in $< 400\,\mu\text{s}$ (sub-50µs with native extensions), bypassing the model entirely.**
+Instead of burning an entire cloud LLM generation turn (USD 0.03 to USD 0.20) and incurring 3,000ms to 10,000ms of latency to "re-prompt" the model to fix a missing semicolon, **`nex-scalpel` heals the payload deterministically on the local CPU in $< 400\,\mu\text{s}$ (sub-50µs with native extensions), bypassing the model entirely.**
 
 ---
 
@@ -112,6 +112,9 @@ Pydantic v2 compiles single-value `Literal["TAG"]` fields into `{"const": "TAG"}
 ### 3. Neutralizing the Submodel Exemplar Logit-Mask Deadlock
 Injecting raw dictionaries into `json_schema_extra={"example": [...]}` on nested `BaseModel` fields crashes the server-side LLGuidance grammar compiler at State 0, cutting off generation in $< 500\text{ms}$ with `reason='max_output_tokens'`. `nex-scalpel` automatically purges untyped dictionary exemplars from object/array nodes while preserving scalar exemplars.
 
+### 4. Recursive `anyOf` / `oneOf` Union Preservation
+`sanitize_json_schema_for_openai()` converts `oneOf` to `anyOf` and recursively sanitizes every union branch rather than overwriting union nodes with `"type": "string"`.
+
 ---
 
 ## IV. Architectural Topology (RCTI v3.0)
@@ -143,7 +146,7 @@ Tested on an Apple Silicon M1 hardware node executing a corrupted 10-state finit
 | Metric | Cloud LLM Re-Prompt (`gpt-6-luna`) | Standard Regex Script | `nex-scalpel` (Python Core) | `nex-scalpel` (Native C-ABI) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Execution Latency** | $3,842.10\,\text{ms}$ | $1.24\,\text{ms}$ | **$0.21\,\text{ms}$ ($210\,\mu\text{s}$)** | **$0.042\,\text{ms}$ ($42\,\mu\text{s}$)** |
-| **Financial Cost** | $\$0.048000$ USD | $\$0.000000$ | **$\$0.000000$** | **$\$0.000000$** |
+| **Financial Cost** | USD 0.048000 | USD 0.000000 | **USD 0.000000** | **USD 0.000000** |
 | **Success Rate (1st Pass)** | $81.4\%$ (hallucination drift) | $45.0\%$ (syntax fracture)| **$100.0\%$ (deterministic)** | **$100.0\%$ (deterministic)** |
 | **Memory Allocation** | Billed Tokens | Unbounded String Copy | **Bounded ($S_{\text{frame}} \le 64\,\text{KB}$)** | **Zero-Copy Slices** |
 

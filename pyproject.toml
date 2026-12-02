@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nex-scalpel"
-version = "0.1.2"
+version = "0.2.0"
 description = "Sub-Millisecond Pre-LLM Deterministic AST & FSM Surgery Engine for Autonomous AI Agents."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -24,7 +24,7 @@ classifiers = [
 ]
 dependencies = [
     "pydantic>=2.10.0",
-    "nex-init>=0.1.0",
+    "nex-init>=0.2.0",
 ]
 
 [project.optional-dependencies]

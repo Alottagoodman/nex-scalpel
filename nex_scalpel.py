@@ -14,9 +14,8 @@ from typing import Any, List
 import nex_scalpel_components as _comp
 from nex_init.router import install_parent_proxy
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
-# Direct module-level bindings for instant resolution & IDE/type parity
 PrecisionScalpel = _comp.PrecisionScalpel
 WireCegisInterceptor = _comp.WireCegisInterceptor
 sanitize_json_schema_for_openai = _comp.sanitize_json_schema_for_openai
@@ -28,41 +27,12 @@ def run_cli(argv: List[str] | None = None) -> int:
         prog="nex-scalpel",
         description="Sub-Millisecond Pre-LLM Deterministic AST & FSM Surgery Engine.",
     )
-    parser.add_argument(
-        "file",
-        nargs="?",
-        default=None,
-        help="Target source or FSM file to inspect and surgically repair.",
-    )
-    parser.add_argument(
-        "--task-name",
-        "-t",
-        default="SUBSYSTEM",
-        help="Subsystem identifier for root block enclosure (default: SUBSYSTEM).",
-    )
-    parser.add_argument(
-        "--audit-json",
-        "-a",
-        default=None,
-        help="Optional path or inline JSON string of prover/compiler audit report.",
-    )
-    parser.add_argument(
-        "--write",
-        "-w",
-        action="store_true",
-        help="Write healed output back to source file in-place.",
-    )
-    parser.add_argument(
-        "--json-out",
-        action="store_true",
-        help="Output structured JSON telemetry with repair actions.",
-    )
-    parser.add_argument(
-        "--version",
-        "-v",
-        action="version",
-        version=f"%(prog)s {__version__}",
-    )
+    parser.add_argument("file", nargs="?", default=None, help="Target source or FSM file to inspect and repair.")
+    parser.add_argument("--task-name", "-t", default="SUBSYSTEM", help="Subsystem identifier for root block.")
+    parser.add_argument("--audit-json", "-a", default=None, help="Path or inline JSON of prover audit report.")
+    parser.add_argument("--write", "-w", action="store_true", help="Write healed output back in-place.")
+    parser.add_argument("--json-out", action="store_true", help="Output structured JSON telemetry.")
+    parser.add_argument("--version", "-v", action="version", version=f"%(prog)s {__version__}")
 
     args = parser.parse_args(argv)
 
@@ -90,9 +60,7 @@ def run_cli(argv: List[str] | None = None) -> int:
             sys.stderr.write(f"[WARN] Failed to parse --audit-json: {e}\n")
 
     scalpel: Any = PrecisionScalpel()
-    healed, was_repaired, actions = scalpel.heal(
-        raw_payload, audit_report=audit_report, task_name=args.task_name
-    )
+    healed, was_repaired, actions = scalpel.heal(raw_payload, audit_report=audit_report, task_name=args.task_name)
 
     if args.write and args.file and args.file != "-":
         Path(args.file).write_text(healed, encoding="utf-8")
@@ -116,7 +84,6 @@ def main() -> None:
     sys.exit(run_cli(sys.argv[1:]))
 
 
-# Dynamic parent proxy backed by nex_init.router
 __getattr__, __dir__, __all__ = install_parent_proxy(globals(), __file__, __name__)
 
 if __name__ == "__main__":
