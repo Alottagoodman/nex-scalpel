@@ -34,8 +34,8 @@ jobs:
           uv pip install --system -e .
           uv pip install --system pytest
 
-      - name: Run 8/8 Test Suite
-        run: python3 tests/test_nex_scalpel.py
+      - name: Run Full Test Suite
+        run: pytest -q tests
 
   build-and-publish:
     name: Build Wheel & Publish to PyPI

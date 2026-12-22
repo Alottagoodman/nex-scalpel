@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nex-scalpel"
-version = "0.2.0"
-description = "Sub-Millisecond Pre-LLM Deterministic AST & FSM Surgery Engine for Autonomous AI Agents."
+version = "0.3.0"
+description = "Sub-Millisecond Pre-LLM Deterministic AST, FSM & Dual-Transport CFG Surgery Engine for Autonomous AI Agents."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "AGPL-3.0-or-later" }
 authors = [{ name = "The Trinity", email = "inquiries@houseoflawpc.com" }]
-keywords = ["ast", "self-healing", "agents", "fsm", "llm", "parser", "cegis", "openai"]
+keywords = ["ast", "self-healing", "agents", "fsm", "llm", "parser", "cegis", "openai", "lark", "llguidance"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -31,6 +31,10 @@ dependencies = [
 fast = [
     "rustworkx>=0.14.0",
     "libcst>=1.1.0",
+]
+cfg = [
+    "llguidance>=1.0.0",
+    "openai>=1.68.0",
 ]
 
 [project.scripts]
